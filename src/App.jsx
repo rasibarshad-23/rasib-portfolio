@@ -155,7 +155,7 @@ function App() {
         <section className="section wrap expertise-section" id="expertise">
           <SectionLabel index="03">THE TOOLKIT</SectionLabel>
           <div className="section-heading-row"><div><h2>What I’m <em>working with.</em></h2><p className="section-subtitle">A growing toolkit, shaped by coursework and hands-on practice.</p></div><span className="side-index">LEARN / APPLY / REFINE</span></div>
-          <div className="skills-grid">{skillGroups.map(({icon:Icon,name,items},i)=><motion.div className="skill-item" key={name} variants={reveal} initial="hidden" whileInView="show" viewport={{once:true}}><span className="skill-index">0{i+1}</span><Icon size={21} strokeWidth={1.5}/><div><h3>{name}</h3><p>{items}</p></div><ArrowUpRight className="skill-arrow" size={16}/></motion.div>)}</div>
+          <div className="skills-grid">{skillGroups.map(({icon:Icon,name,items},i)=><motion.div className="skill-item" key={name} variants={reveal} initial="hidden" whileInView="show" viewport={{once:true}}><span className="skill-index">0{i+1}</span><Icon size={21} strokeWidth={1.5}/><div><h3>{name}</h3><p>{items}</p></div></motion.div>)}</div>
         </section>
 
         <section className="section journey-section" id="journey">
