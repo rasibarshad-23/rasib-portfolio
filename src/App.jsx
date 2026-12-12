@@ -161,7 +161,7 @@ function App() {
         <section className="section journey-section" id="journey">
           <div className="wrap journey-grid">
             <div><SectionLabel index="04">THE JOURNEY SO FAR</SectionLabel><h2>Small steps.<br/><em>Real momentum.</em></h2><p className="section-subtitle">Learning is the work. These are a few milestones along the way.</p><div className="leadership-card"><div className="leadership-icon"><Workflow size={20}/></div><div><span>BEYOND THE IDE</span><h3>Head, Al-Muhsineen Islamic Society</h3><p>NASTP Institute of Information Technology</p><p className="leadership-detail">A student leadership role focused on community, coordination and creating meaningful campus experiences.</p></div></div></div>
-            <div className="credentials"><div className="credentials-header"><span>CERTIFICATIONS & MILESTONES</span><span>07 ITEMS</span></div>{certifications.map(([name,meta],i)=><div className="credential" key={name}><span className="credential-no">0{i+1}</span><div><h3>{name}</h3><p>{meta}</p></div><ArrowUpRight size={15}/></div>)}</div>
+            <div className="credentials"><div className="credentials-header"><span>CERTIFICATIONS & MILESTONES</span><span>07 ITEMS</span></div>{certifications.map(([name,meta],i)=><div className="credential" key={name}><span className="credential-no">0{i+1}</span><div><h3>{name}</h3><p>{meta}</p></div></div>)}</div>
           </div>
         </section>
 
