@@ -1,3 +1,4 @@
+
 import React from "react";
 import { useState } from 'react';
 import { motion } from 'framer-motion';
@@ -9,6 +10,7 @@ import {
 
 const GITHUB = 'https://github.com/rasibarshad-23';
 const LINKEDIN = 'https://www.linkedin.com/in/rasib-arshad/';
+const LINKEDIN_CERTIFICATIONS = 'https://www.linkedin.com/in/rasib-arshad/details/certifications/';
 
 const projects = [
   {
@@ -50,13 +52,13 @@ const projects = [
 ];
 
 const certifications = [
-  ['AWS Security and Cost Management Concepts', 'DataCamp · Sep 2026'],
-  ['AWS Cloud Technology and Services Concepts', 'DataCamp · Aug 2026'],
-  ['AWS Concepts', 'DataCamp · Aug 2026'],
-  ['Generative AI Application Developer', 'HEC Pakistan · Mar 2026'],
-  ['Social Welfare', 'Waduha Welfare Organization · Mar 2026'],
-  ['Riphah Computing Challenge Cup 2k25', 'Riphah International University · Nov 2025'],
-  ['Google Soft Skills Program', 'PAFLA · Dec 2024']
+  ['AWS Security and Cost Management Concepts', 'DataCamp · Sep 2026', 'https://www.datacamp.com/completed/statement-of-accomplishment/course/6a77d227938e4fb39b51fcd0ab39b1b954ea4df5'],
+  ['AWS Cloud Technology and Services Concepts', 'DataCamp · Aug 2026', 'https://www.datacamp.com/completed/statement-of-accomplishment/course/cac8910370def606f9ccfae27bb2da5fa0edfc61'],
+  ['AWS Concepts', 'DataCamp · Aug 2026', 'https://www.datacamp.com/completed/statement-of-accomplishment/course/3bb5db74e886da4205b9fb36bfff358b9ae1dd8a'],
+  ['Generative AI Application Developer', 'HEC Pakistan · Mar 2026', LINKEDIN_CERTIFICATIONS],
+  ['Social Welfare', 'Waduha Welfare Organization · Mar 2026', LINKEDIN_CERTIFICATIONS],
+  ['Riphah Computing Challenge Cup 2k25', 'Riphah International University · Nov 2025', LINKEDIN_CERTIFICATIONS],
+  ['Google Soft Skills Program', 'PAFLA · Dec 2024', LINKEDIN_CERTIFICATIONS]
 ];
 
 const skillGroups = [
@@ -68,7 +70,7 @@ const skillGroups = [
   { icon: Terminal, name: 'Tools', items: 'Git · GitHub · SFML · MASM · Figma · Jira' }
 ];
 
-const reveal = { hidden: { opacity:  0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: [0.22, 1, 0.36, 1] } } };
+const reveal = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: [0.22, 1, 0.36, 1] } } };
 
 function SectionLabel({ index, children }) {
   return <div className="section-label"><span>{index}</span><span className="label-line"/><span>{children}</span></div>;
@@ -77,6 +79,7 @@ function SectionLabel({ index, children }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+
   return (
     <div className="site-shell">
       <div className="grain" aria-hidden="true" />
@@ -161,7 +164,16 @@ function App() {
         <section className="section journey-section" id="journey">
           <div className="wrap journey-grid">
             <div><SectionLabel index="04">THE JOURNEY SO FAR</SectionLabel><h2>Small steps.<br/><em>Real momentum.</em></h2><p className="section-subtitle">Learning is the work. These are a few milestones along the way.</p><div className="leadership-card"><div className="leadership-icon"><Workflow size={20}/></div><div><span>BEYOND THE IDE</span><h3>Head, Al-Muhsineen Islamic Society</h3><p>NASTP Institute of Information Technology</p><p className="leadership-detail">A student leadership role focused on community, coordination and creating meaningful campus experiences.</p></div></div></div>
-            <div className="credentials"><div className="credentials-header"><span>CERTIFICATIONS & MILESTONES</span><span>07 ITEMS</span></div>{certifications.map(([name,meta],i)=><div className="credential" key={name}><span className="credential-no">0{i+1}</span><div><h3>{name}</h3><p>{meta}</p></div><ArrowUpRight size={15}/></div>)}</div>
+            <div className="credentials">
+              <div className="credentials-header"><span>CERTIFICATIONS & MILESTONES</span><span>07 ITEMS</span></div>
+              {certifications.map(([name, meta, url], i) => (
+                <a className="credential" key={name} href={url} target="_blank" rel="noreferrer">
+                  <span className="credential-no">0{i + 1}</span>
+                  <div><h3>{name}</h3><p>{meta}</p></div>
+                  <ArrowUpRight size={15}/>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 
